@@ -1,7 +1,7 @@
 Summary: A GNU archiving program
 Name: cpio
 Version: 2.12
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/cpio/
 Source: ftp://ftp.gnu.org/gnu/cpio/cpio-%{version}.tar.bz2
@@ -40,6 +40,11 @@ Patch8: cpio-2.11-crc-fips-nit.patch
 # downstream patch (#1487673)
 # https://www.mail-archive.com/bug-cpio@gnu.org/msg00605.html
 Patch9: cpio-2.11-retain-symlink-times.patch
+
+# Fixed improper input validation when writing tar header fields
+# upstream patch (#1766223)
+# https://cement.retrofitta.se/tmp/cpio-tar.patch
+Patch10: cpio-2.12-improper-input-validation.patch
 
 
 Provides: bundled(gnulib)
@@ -101,6 +106,9 @@ make check || {
 %{_infodir}/*.info*
 
 %changelog
+* Thu Jan 21 2021 Ondrej Dubaj <odubaj@redhat.com> - 2.12-10
+- Fixed improper input validation when writing tar header fields (#1766223)
+
 * Mon Jun 15 2020 Ondrej Dubaj <odubaj@redhat.com> - 2.12-9
 - Extract: retain times for symlinks (#1487673)
 
