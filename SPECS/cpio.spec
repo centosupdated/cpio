@@ -1,7 +1,7 @@
 Summary: A GNU archiving program
 Name: cpio
 Version: 2.13
-Release: 15%{?dist}
+Release: 16%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/cpio/
 Source: https://ftp.gnu.org/gnu/cpio/cpio-%{version}.tar.bz2
@@ -51,6 +51,18 @@ Patch11: cpio-2.11-retain-symlink-times.patch
 # Properly drop priviledges for remote command
 # http://git.savannah.gnu.org/cgit/paxutils.git/commit/?id=d247e3c2809a37b6d0c3067251d96bb7f12555e7
 Patch12: cpio-2.13-reset-gid-uid.patch
+
+# Fixed integer overflow in ds_fgetstr()
+# upstream patch (#1992512)
+# https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=dd96882877721703e19272fe25034560b794061b
+# https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=dfc801c44a93bed7b3951905b188823d6a0432c8
+# https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=236684f6deb3178043fe72a8e2faca538fa2aae1
+# https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=4d169305dcb34137dc41acc761d8703eae2c63bf
+# https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=86dacfe3e060ce95d5a2c0c5ec01f6437b0b6089
+# https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=7dd8ba91d8b6a2640e6c01c3e3a4234828646f23
+# https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=684b7ac5767e676cda78c161aeb7fe7b45a07529
+# https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=b1c85839bf1381f749dd45bf6a5a38924e3315a0
+Patch13: cpio-2.13-CVE-2021-38185.patch
 
 Provides: bundled(gnulib)
 Provides: bundled(paxutils)
@@ -113,6 +125,9 @@ make check || {
 %{_infodir}/*.info*
 
 %changelog
+* Thu Aug 26 2021 Ondrej Dubaj <odubaj@redhat.com> - 2.13-16
+- Fixed CVE-2021-38185 (#1992512)
+
 * Thu Aug 19 2021 Ondrej Dubaj <odubaj@redhat.com> - 2.13-15
 - Revert patch for CVE-2021-38185 (#1992512)
 
